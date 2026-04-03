@@ -5,6 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import reactX from 'eslint-plugin-react-x'
 import reactDom from 'eslint-plugin-react-dom'
 import tseslint from 'typescript-eslint'
+import tailwindcss from 'eslint-plugin-better-tailwindcss'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
@@ -21,7 +22,13 @@ export default defineConfig([
       tseslint.configs.stylisticTypeChecked,
       reactX.configs['recommended-typescript'],
       reactDom.configs.recommended,
+      tailwindcss.configs.recommended,
     ],
+    settings: {
+      "better-tailwindcss": {
+        entryPoint: "src/index.css",
+      },
+    },
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
