@@ -1,4 +1,4 @@
-import { useRef, useCallback } from "react"
+import { useRef, useCallback, forwardRef, useImperativeHandle } from "react"
 import ReactMapGL, { Marker, Source, Layer, type MapRef } from "react-map-gl/mapbox"
 import type { MapMouseEvent } from "mapbox-gl"
 import "mapbox-gl/dist/mapbox-gl.css"
@@ -8,6 +8,11 @@ const FRANCE_BOUNDS: [[number, number], [number, number]] = [
   [-5.5, 41.0],
   [10.0, 51.5],
 ]
+
+export interface MapHandle {
+  resetZoom: () => void
+  fitToPins: (guessLat: number, guessLng: number, trueLat: number, trueLng: number) => void
+}
 
 interface GuessPin {
   lat: number
@@ -27,8 +32,27 @@ interface Props {
   disabled?: boolean
 }
 
-export default function Map({ guessPin, truePin, showLabels, onPlacePin, disabled }: Props) {
+const Map = forwardRef<MapHandle, Props>(function Map(
+  { guessPin, truePin, showLabels, onPlacePin, disabled },
+  ref
+) {
   const mapRef = useRef<MapRef>(null)
+
+  useImperativeHandle(ref, () => ({
+    resetZoom() {
+      mapRef.current?.fitBounds(FRANCE_BOUNDS, { padding: 40, duration: 800 })
+    },
+    fitToPins(guessLat, guessLng, trueLat, trueLng) {
+      const minLng = Math.min(guessLng, trueLng)
+      const maxLng = Math.max(guessLng, trueLng)
+      const minLat = Math.min(guessLat, trueLat)
+      const maxLat = Math.max(guessLat, trueLat)
+      mapRef.current?.fitBounds(
+        [[minLng, minLat], [maxLng, maxLat]],
+        { padding: 100, duration: 800, maxZoom: 10 }
+      )
+    },
+  }))
 
   const handleClick = useCallback(
     (e: MapMouseEvent) => {
@@ -58,12 +82,9 @@ export default function Map({ guessPin, truePin, showLabels, onPlacePin, disable
       ref={mapRef}
       initialViewState={{ bounds: FRANCE_BOUNDS, fitBoundsOptions: { padding: 40 } }}
       style={{ width: "100%", height: "100%" }}
-      mapStyle={
-        showLabels
-          ? "mapbox://styles/mapbox/streets-v12"
-          : "mapbox://styles/mapbox/streets-v12"
-      }
+      mapStyle="mapbox://styles/mapbox/streets-v12"
       mapboxAccessToken={import.meta.env.VITE_MAPBOX_TOKEN}
+      projection="mercator"
       onClick={handleClick}
       cursor={disabled ? "default" : "crosshair"}
     >
@@ -110,4 +131,6 @@ export default function Map({ guessPin, truePin, showLabels, onPlacePin, disable
       )}
     </ReactMapGL>
   )
-}
+})
+
+export default Map

@@ -24,6 +24,7 @@ export interface GuessResult {
   distanceKm: number
   elapsedSeconds: number
   correct: boolean
+  gaveUp?: boolean
 }
 
 export interface GameState {
@@ -34,6 +35,7 @@ export interface GameState {
   elapsedSeconds: number
   placePin: (lat: number, lng: number) => void
   confirm: () => void
+  giveUp: () => void
   next: () => void
 }
 
@@ -87,16 +89,25 @@ export function useGameState(cities: City[]): GameState {
   const confirm = useCallback(() => {
     if (!guessPin || !city || phase !== "guessing") return
     const distanceKm = haversineDistance(guessPin.lat, guessPin.lng, city.lat, city.lng)
-    const elapsedSeconds = Math.floor((Date.now() - startTimeRef.current) / 1000)
+    const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000)
     const correct = distanceKm <= CORRECT_THRESHOLD_KM
     if (!correct) incrementWrongCount(city.id)
-    setResult({ distanceKm, elapsedSeconds, correct })
+    setResult({ distanceKm, elapsedSeconds: elapsed, correct })
     setPhase("result")
   }, [guessPin, city, phase])
+
+  const giveUp = useCallback(() => {
+    if (!city || phase !== "guessing") return
+    const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000)
+    incrementWrongCount(city.id)
+    setGuessPin(null)
+    setResult({ distanceKm: Infinity, elapsedSeconds: elapsed, correct: false, gaveUp: true })
+    setPhase("result")
+  }, [city, phase])
 
   const next = useCallback(() => {
     startRound(city?.id)
   }, [startRound, city])
 
-  return { city, phase, guessPin, result, elapsedSeconds, placePin, confirm, next }
+  return { city, phase, guessPin, result, elapsedSeconds, placePin, confirm, giveUp, next }
 }
