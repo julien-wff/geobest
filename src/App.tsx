@@ -1,9 +1,5 @@
-function App() {
-  return (
-    <div className="flex h-screen items-center justify-center text-3xl font-bold">
-      Hello World!
-    </div>
-  )
-}
+import CityPlacementGame from "./games/city-placement"
 
-export default App
+export default function App() {
+  return <CityPlacementGame />
+}

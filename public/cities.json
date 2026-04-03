@@ -1,0 +1,802 @@
+[
+  {
+    "id": "paris",
+    "name": "Paris",
+    "lat": 48.8567,
+    "lng": 2.3522,
+    "region": "Île-de-France",
+    "population": 11060000
+  },
+  {
+    "id": "bordeaux",
+    "name": "Bordeaux",
+    "lat": 44.84,
+    "lng": -0.58,
+    "region": "Nouvelle-Aquitaine",
+    "population": 994920
+  },
+  {
+    "id": "marseille",
+    "name": "Marseille",
+    "lat": 43.2964,
+    "lng": 5.37,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 873076
+  },
+  {
+    "id": "lyon",
+    "name": "Lyon",
+    "lat": 45.76,
+    "lng": 4.84,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 522250
+  },
+  {
+    "id": "toulouse",
+    "name": "Toulouse",
+    "lat": 43.6045,
+    "lng": 1.444,
+    "region": "Occitanie",
+    "population": 504078
+  },
+  {
+    "id": "nice",
+    "name": "Nice",
+    "lat": 43.7034,
+    "lng": 7.2663,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 348085
+  },
+  {
+    "id": "nantes",
+    "name": "Nantes",
+    "lat": 47.2181,
+    "lng": -1.5528,
+    "region": "Pays de la Loire",
+    "population": 323204
+  },
+  {
+    "id": "montpellier",
+    "name": "Montpellier",
+    "lat": 43.6119,
+    "lng": 3.8772,
+    "region": "Occitanie",
+    "population": 302454
+  },
+  {
+    "id": "strasbourg",
+    "name": "Strasbourg",
+    "lat": 48.5833,
+    "lng": 7.7458,
+    "region": "Grand Est",
+    "population": 291313
+  },
+  {
+    "id": "lille",
+    "name": "Lille",
+    "lat": 50.6278,
+    "lng": 3.0583,
+    "region": "Hauts-de-France",
+    "population": 236710
+  },
+  {
+    "id": "rennes",
+    "name": "Rennes",
+    "lat": 48.1147,
+    "lng": -1.6794,
+    "region": "Bretagne",
+    "population": 225081
+  },
+  {
+    "id": "toulon",
+    "name": "Toulon",
+    "lat": 43.1258,
+    "lng": 5.9306,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 180452
+  },
+  {
+    "id": "reims",
+    "name": "Reims",
+    "lat": 49.2628,
+    "lng": 4.0347,
+    "region": "Grand Est",
+    "population": 179380
+  },
+  {
+    "id": "saint-etienne",
+    "name": "Saint-Étienne",
+    "lat": 45.4347,
+    "lng": 4.3903,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 172718
+  },
+  {
+    "id": "le-havre",
+    "name": "Le Havre",
+    "lat": 49.49,
+    "lng": 0.1,
+    "region": "Normandie",
+    "population": 166058
+  },
+  {
+    "id": "dijon",
+    "name": "Dijon",
+    "lat": 47.3167,
+    "lng": 5.0167,
+    "region": "Bourgogne-Franche-Comté",
+    "population": 159346
+  },
+  {
+    "id": "grenoble",
+    "name": "Grenoble",
+    "lat": 45.1715,
+    "lng": 5.7224,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 157477
+  },
+  {
+    "id": "angers",
+    "name": "Angers",
+    "lat": 47.4736,
+    "lng": -0.5542,
+    "region": "Pays de la Loire",
+    "population": 157175
+  },
+  {
+    "id": "villeurbanne",
+    "name": "Villeurbanne",
+    "lat": 45.7667,
+    "lng": 4.8803,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 156928
+  },
+  {
+    "id": "nimes",
+    "name": "Nîmes",
+    "lat": 43.8383,
+    "lng": 4.3597,
+    "region": "Occitanie",
+    "population": 148104
+  },
+  {
+    "id": "aix-en-provence",
+    "name": "Aix-en-Provence",
+    "lat": 43.5263,
+    "lng": 5.4454,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 147478
+  },
+  {
+    "id": "clermont-ferrand",
+    "name": "Clermont-Ferrand",
+    "lat": 45.7831,
+    "lng": 3.0824,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 147327
+  },
+  {
+    "id": "le-mans",
+    "name": "Le Mans",
+    "lat": 48.0077,
+    "lng": 0.1984,
+    "region": "Pays de la Loire",
+    "population": 145004
+  },
+  {
+    "id": "brest",
+    "name": "Brest",
+    "lat": 48.39,
+    "lng": -4.49,
+    "region": "Bretagne",
+    "population": 139619
+  },
+  {
+    "id": "tours",
+    "name": "Tours",
+    "lat": 47.3936,
+    "lng": 0.6892,
+    "region": "Centre-Val de Loire",
+    "population": 137658
+  },
+  {
+    "id": "amiens",
+    "name": "Amiens",
+    "lat": 49.892,
+    "lng": 2.299,
+    "region": "Hauts-de-France",
+    "population": 133625
+  },
+  {
+    "id": "annecy",
+    "name": "Annecy",
+    "lat": 45.916,
+    "lng": 6.133,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 131715
+  },
+  {
+    "id": "limoges",
+    "name": "Limoges",
+    "lat": 45.8353,
+    "lng": 1.2625,
+    "region": "Nouvelle-Aquitaine",
+    "population": 129760
+  },
+  {
+    "id": "metz",
+    "name": "Metz",
+    "lat": 49.1203,
+    "lng": 6.1778,
+    "region": "Grand Est",
+    "population": 120874
+  },
+  {
+    "id": "boulogne-billancourt",
+    "name": "Boulogne-Billancourt",
+    "lat": 48.8352,
+    "lng": 2.2409,
+    "region": "Île-de-France",
+    "population": 119808
+  },
+  {
+    "id": "perpignan",
+    "name": "Perpignan",
+    "lat": 42.6986,
+    "lng": 2.8956,
+    "region": "Occitanie",
+    "population": 119656
+  },
+  {
+    "id": "besancon",
+    "name": "Besançon",
+    "lat": 47.24,
+    "lng": 6.02,
+    "region": "Bourgogne-Franche-Comté",
+    "population": 119198
+  },
+  {
+    "id": "orleans",
+    "name": "Orléans",
+    "lat": 47.9025,
+    "lng": 1.909,
+    "region": "Centre-Val de Loire",
+    "population": 116617
+  },
+  {
+    "id": "rouen",
+    "name": "Rouen",
+    "lat": 49.4428,
+    "lng": 1.0886,
+    "region": "Normandie",
+    "population": 114083
+  },
+  {
+    "id": "saint-denis",
+    "name": "Saint-Denis",
+    "lat": 48.9356,
+    "lng": 2.3539,
+    "region": "Île-de-France",
+    "population": 113942
+  },
+  {
+    "id": "montreuil",
+    "name": "Montreuil",
+    "lat": 48.8611,
+    "lng": 2.4436,
+    "region": "Île-de-France",
+    "population": 111455
+  },
+  {
+    "id": "caen",
+    "name": "Caen",
+    "lat": 49.1814,
+    "lng": -0.3636,
+    "region": "Normandie",
+    "population": 108200
+  },
+  {
+    "id": "argenteuil",
+    "name": "Argenteuil",
+    "lat": 48.95,
+    "lng": 2.25,
+    "region": "Île-de-France",
+    "population": 107221
+  },
+  {
+    "id": "mulhouse",
+    "name": "Mulhouse",
+    "lat": 47.75,
+    "lng": 7.34,
+    "region": "Grand Est",
+    "population": 106341
+  },
+  {
+    "id": "nancy",
+    "name": "Nancy",
+    "lat": 48.6936,
+    "lng": 6.1846,
+    "region": "Grand Est",
+    "population": 104260
+  },
+  {
+    "id": "tourcoing",
+    "name": "Tourcoing",
+    "lat": 50.7239,
+    "lng": 3.1612,
+    "region": "Hauts-de-France",
+    "population": 99011
+  },
+  {
+    "id": "roubaix",
+    "name": "Roubaix",
+    "lat": 50.6901,
+    "lng": 3.1817,
+    "region": "Hauts-de-France",
+    "population": 98892
+  },
+  {
+    "id": "nanterre",
+    "name": "Nanterre",
+    "lat": 48.8988,
+    "lng": 2.1969,
+    "region": "Île-de-France",
+    "population": 97351
+  },
+  {
+    "id": "vitry-sur-seine",
+    "name": "Vitry-sur-Seine",
+    "lat": 48.7875,
+    "lng": 2.3928,
+    "region": "Île-de-France",
+    "population": 96205
+  },
+  {
+    "id": "creteil",
+    "name": "Créteil",
+    "lat": 48.7911,
+    "lng": 2.4628,
+    "region": "Île-de-France",
+    "population": 92989
+  },
+  {
+    "id": "poitiers",
+    "name": "Poitiers",
+    "lat": 46.58,
+    "lng": 0.34,
+    "region": "Nouvelle-Aquitaine",
+    "population": 90240
+  },
+  {
+    "id": "aubervilliers",
+    "name": "Aubervilliers",
+    "lat": 48.9131,
+    "lng": 2.3831,
+    "region": "Île-de-France",
+    "population": 90071
+  },
+  {
+    "id": "colombes",
+    "name": "Colombes",
+    "lat": 48.9236,
+    "lng": 2.2522,
+    "region": "Île-de-France",
+    "population": 88870
+  },
+  {
+    "id": "dunkerque",
+    "name": "Dunkerque",
+    "lat": 51.0383,
+    "lng": 2.3775,
+    "region": "Hauts-de-France",
+    "population": 86788
+  },
+  {
+    "id": "aulnay-sous-bois",
+    "name": "Aulnay-sous-Bois",
+    "lat": 48.9386,
+    "lng": 2.4906,
+    "region": "Île-de-France",
+    "population": 86135
+  },
+  {
+    "id": "versailles",
+    "name": "Versailles",
+    "lat": 48.8053,
+    "lng": 2.135,
+    "region": "Île-de-France",
+    "population": 83587
+  },
+  {
+    "id": "courbevoic",
+    "name": "Courbevoic",
+    "lat": 48.8978,
+    "lng": 2.2531,
+    "region": "Île-de-France",
+    "population": 81516
+  },
+  {
+    "id": "la-rochelle",
+    "name": "La Rochelle",
+    "lat": 46.16,
+    "lng": -1.15,
+    "region": "Nouvelle-Aquitaine",
+    "population": 78535
+  },
+  {
+    "id": "rueil-malmaison",
+    "name": "Rueil-Malmaison",
+    "lat": 48.876,
+    "lng": 2.181,
+    "region": "Île-de-France",
+    "population": 78186
+  },
+  {
+    "id": "champigny-sur-marne",
+    "name": "Champigny-sur-Marne",
+    "lat": 48.8172,
+    "lng": 2.5156,
+    "region": "Île-de-France",
+    "population": 77724
+  },
+  {
+    "id": "pau",
+    "name": "Pau",
+    "lat": 43.3,
+    "lng": -0.37,
+    "region": "Nouvelle-Aquitaine",
+    "population": 77066
+  },
+  {
+    "id": "merignac",
+    "name": "Mérignac",
+    "lat": 44.8386,
+    "lng": -0.6436,
+    "region": "Nouvelle-Aquitaine",
+    "population": 75729
+  },
+  {
+    "id": "saint-maur-des-fosses",
+    "name": "Saint-Maur-des-Fossés",
+    "lat": 48.7994,
+    "lng": 2.4997,
+    "region": "Île-de-France",
+    "population": 75441
+  },
+  {
+    "id": "antibes",
+    "name": "Antibes",
+    "lat": 43.5808,
+    "lng": 7.1239,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 75130
+  },
+  {
+    "id": "ajaccio",
+    "name": "Ajaccio",
+    "lat": 41.9267,
+    "lng": 8.7369,
+    "region": "Corsica",
+    "population": 73822
+  },
+  {
+    "id": "cannes",
+    "name": "Cannes",
+    "lat": 43.5513,
+    "lng": 7.0128,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 73255
+  },
+  {
+    "id": "saint-nazaire",
+    "name": "Saint-Nazaire",
+    "lat": 47.2736,
+    "lng": -2.2139,
+    "region": "Pays de la Loire",
+    "population": 72057
+  },
+  {
+    "id": "drancy",
+    "name": "Drancy",
+    "lat": 48.93,
+    "lng": 2.45,
+    "region": "Île-de-France",
+    "population": 71363
+  },
+  {
+    "id": "noisy-le-grand",
+    "name": "Noisy-le-Grand",
+    "lat": 48.8478,
+    "lng": 2.5528,
+    "region": "Île-de-France",
+    "population": 70374
+  },
+  {
+    "id": "issy-les-moulineaux",
+    "name": "Issy-les-Moulineaux",
+    "lat": 48.8239,
+    "lng": 2.27,
+    "region": "Île-de-France",
+    "population": 68580
+  },
+  {
+    "id": "cergy",
+    "name": "Cergy",
+    "lat": 49.0361,
+    "lng": 2.0631,
+    "region": "Île-de-France",
+    "population": 68348
+  },
+  {
+    "id": "levallois-perret",
+    "name": "Levallois-Perret",
+    "lat": 48.895,
+    "lng": 2.2872,
+    "region": "Île-de-France",
+    "population": 68009
+  },
+  {
+    "id": "calais",
+    "name": "Calais",
+    "lat": 50.9481,
+    "lng": 1.8564,
+    "region": "Hauts-de-France",
+    "population": 67380
+  },
+  {
+    "id": "pessac",
+    "name": "Pessac",
+    "lat": 44.8067,
+    "lng": -0.6311,
+    "region": "Nouvelle-Aquitaine",
+    "population": 66760
+  },
+  {
+    "id": "venissieux",
+    "name": "Vénissieux",
+    "lat": 45.6969,
+    "lng": 4.8858,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 66363
+  },
+  {
+    "id": "clichy",
+    "name": "Clichy",
+    "lat": 48.9044,
+    "lng": 2.3064,
+    "region": "Île-de-France",
+    "population": 64849
+  },
+  {
+    "id": "valence",
+    "name": "Valence",
+    "lat": 44.9333,
+    "lng": 4.8917,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 64483
+  },
+  {
+    "id": "ivry-sur-seine",
+    "name": "Ivry-sur-Seine",
+    "lat": 48.8078,
+    "lng": 2.3747,
+    "region": "Île-de-France",
+    "population": 64001
+  },
+  {
+    "id": "antony",
+    "name": "Antony",
+    "lat": 48.7539,
+    "lng": 2.2975,
+    "region": "Île-de-France",
+    "population": 63232
+  },
+  {
+    "id": "troyes",
+    "name": "Troyes",
+    "lat": 48.2997,
+    "lng": 4.0792,
+    "region": "Grand Est",
+    "population": 62782
+  },
+  {
+    "id": "la-seyne-sur-mer",
+    "name": "La Seyne-sur-Mer",
+    "lat": 43.1,
+    "lng": 5.883,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 62763
+  },
+  {
+    "id": "pantin",
+    "name": "Pantin",
+    "lat": 48.8966,
+    "lng": 2.4017,
+    "region": "Île-de-France",
+    "population": 60800
+  },
+  {
+    "id": "chambery",
+    "name": "Chambéry",
+    "lat": 45.57,
+    "lng": 5.9118,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 59856
+  },
+  {
+    "id": "neuilly-sur-seine",
+    "name": "Neuilly-sur-Seine",
+    "lat": 48.8881,
+    "lng": 2.2686,
+    "region": "Île-de-France",
+    "population": 59267
+  },
+  {
+    "id": "sarcelles",
+    "name": "Sarcelles",
+    "lat": 48.9956,
+    "lng": 2.3808,
+    "region": "Île-de-France",
+    "population": 58424
+  },
+  {
+    "id": "le-blanc-mesnil",
+    "name": "Le Blanc-Mesnil",
+    "lat": 48.9387,
+    "lng": 2.4614,
+    "region": "Île-de-France",
+    "population": 58257
+  },
+  {
+    "id": "maisons-alfort",
+    "name": "Maisons-Alfort",
+    "lat": 48.8058,
+    "lng": 2.4378,
+    "region": "Île-de-France",
+    "population": 58068
+  },
+  {
+    "id": "lorient",
+    "name": "Lorient",
+    "lat": 47.75,
+    "lng": -3.36,
+    "region": "Bretagne",
+    "population": 57846
+  },
+  {
+    "id": "villejuif",
+    "name": "Villejuif",
+    "lat": 48.7919,
+    "lng": 2.3636,
+    "region": "Île-de-France",
+    "population": 57753
+  },
+  {
+    "id": "bellevue",
+    "name": "Bellevue",
+    "lat": 48.871,
+    "lng": 2.385,
+    "region": "Île-de-France",
+    "population": 57699
+  },
+  {
+    "id": "beauvais",
+    "name": "Beauvais",
+    "lat": 49.4303,
+    "lng": 2.0952,
+    "region": "Hauts-de-France",
+    "population": 56677
+  },
+  {
+    "id": "meaux",
+    "name": "Meaux",
+    "lat": 48.9603,
+    "lng": 2.8883,
+    "region": "Île-de-France",
+    "population": 55616
+  },
+  {
+    "id": "bobigny",
+    "name": "Bobigny",
+    "lat": 48.9106,
+    "lng": 2.4397,
+    "region": "Île-de-France",
+    "population": 55056
+  },
+  {
+    "id": "clamart",
+    "name": "Clamart",
+    "lat": 48.8014,
+    "lng": 2.2628,
+    "region": "Île-de-France",
+    "population": 54491
+  },
+  {
+    "id": "vannes",
+    "name": "Vannes",
+    "lat": 47.6559,
+    "lng": -2.7603,
+    "region": "Bretagne",
+    "population": 54420
+  },
+  {
+    "id": "chelles",
+    "name": "Chelles",
+    "lat": 48.8833,
+    "lng": 2.6,
+    "region": "Île-de-France",
+    "population": 54309
+  },
+  {
+    "id": "evry",
+    "name": "Évry",
+    "lat": 48.6238,
+    "lng": 2.4296,
+    "region": "Île-de-France",
+    "population": 53641
+  },
+  {
+    "id": "epinay-sur-seine",
+    "name": "Épinay-sur-Seine",
+    "lat": 48.9553,
+    "lng": 2.3092,
+    "region": "Île-de-France",
+    "population": 53489
+  },
+  {
+    "id": "saint-ouen",
+    "name": "Saint-Ouen",
+    "lat": 48.9123,
+    "lng": 2.3342,
+    "region": "Île-de-France",
+    "population": 53207
+  },
+  {
+    "id": "saint-quentin",
+    "name": "Saint-Quentin",
+    "lat": 49.8486,
+    "lng": 3.2864,
+    "region": "Hauts-de-France",
+    "population": 52958
+  },
+  {
+    "id": "bondy",
+    "name": "Bondy",
+    "lat": 48.9022,
+    "lng": 2.4828,
+    "region": "Île-de-France",
+    "population": 52905
+  },
+  {
+    "id": "bayonne",
+    "name": "Bayonne",
+    "lat": 43.49,
+    "lng": -1.48,
+    "region": "Nouvelle-Aquitaine",
+    "population": 52749
+  },
+  {
+    "id": "corbeil-essonnes",
+    "name": "Corbeil-Essonnes",
+    "lat": 48.6139,
+    "lng": 2.482,
+    "region": "Île-de-France",
+    "population": 52683
+  },
+  {
+    "id": "cagnes-sur-mer",
+    "name": "Cagnes-sur-Mer",
+    "lat": 43.6644,
+    "lng": 7.1489,
+    "region": "Provence-Alpes-Côte d’Azur",
+    "population": 52580
+  },
+  {
+    "id": "vaulx-en-velin",
+    "name": "Vaulx-en-Velin",
+    "lat": 45.7768,
+    "lng": 4.9186,
+    "region": "Auvergne-Rhône-Alpes",
+    "population": 52139
+  }
+]
