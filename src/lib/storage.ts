@@ -1,8 +1,6 @@
 const STORAGE_KEY = "geo-trainer:scores"
 
-interface ScoreData {
-  [cityId: string]: { wrongCount: number }
-}
+type ScoreData = Record<string, { wrongCount: number } | undefined>;
 
 function read(): ScoreData {
   try {

@@ -15,6 +15,6 @@ export async function loadCities(): Promise<City[]> {
 
 export function formatPopulation(population: number): string {
   if (population >= 1_000_000) return `${(population / 1_000_000).toFixed(1)}M`
-  if (population >= 1_000) return `${Math.round(population / 1_000)}k`
+  if (population >= 1_000) return `${String(Math.round(population / 1_000))}k`
   return population.toString()
 }

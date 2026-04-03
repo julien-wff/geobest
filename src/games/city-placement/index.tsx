@@ -18,8 +18,8 @@ export default function CityPlacementGame({ onBack }: Props) {
   useEffect(() => {
     loadCities()
       .then(setCities)
-      .catch(() => setError("Failed to load city data."))
-      .finally(() => setLoading(false))
+      .catch(() => { setError("Failed to load city data."); })
+      .finally(() => { setLoading(false); })
   }, [])
 
   const { city, phase, guessPin, result, elapsedSeconds, placePin, confirm, giveUp, next } =
@@ -56,7 +56,7 @@ export default function CityPlacementGame({ onBack }: Props) {
       }
     }
     window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
+    return () => { window.removeEventListener("keydown", handleKeyDown); }
   }, [phase, guessPin, handleConfirm, handleGiveUp, handleNext])
 
   if (loading) {
@@ -74,44 +74,70 @@ export default function CityPlacementGame({ onBack }: Props) {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-gray-100">
+    <div className="flex h-screen flex-col bg-gray-100">
       {/* Compact header — single row, max ~48px */}
-      <header className="flex items-center gap-2 px-3 sm:px-4 h-11 sm:h-12 bg-white shadow-sm z-10 shrink-0">
+      <header className="
+        z-10 flex h-11 shrink-0 items-center gap-2 bg-white px-3 shadow-sm
+        sm:h-12 sm:px-4
+      ">
         <button
           onClick={onBack}
-          className="flex items-center justify-center w-8 h-8 rounded-lg hover:bg-gray-100 transition-colors text-gray-500 shrink-0"
+          className="
+            flex size-8 shrink-0 items-center justify-center rounded-lg
+            text-gray-500 transition-colors
+            hover:bg-gray-100
+          "
           aria-label="Back to launcher"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
         </button>
 
-        <h1 className="text-sm font-bold text-gray-900 tracking-tight">GeoTrainer</h1>
+        <h1 className="text-sm font-bold tracking-tight text-gray-900">GeoTrainer</h1>
 
-        <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+        <div className="
+          ml-auto flex items-center gap-2
+          sm:gap-3
+        ">
           {/* City labels toggle */}
-          <label className="flex items-center gap-1.5 text-xs text-gray-600 cursor-pointer select-none">
-            <span className="hidden sm:inline">City labels</span>
+          <label className="
+            flex cursor-pointer items-center gap-1.5 text-xs text-gray-600
+            select-none
+          ">
+            <span className="
+              hidden
+              sm:inline
+            ">City labels</span>
             <button
               role="switch"
               aria-checked={showLabels}
-              onClick={() => setShowLabels((v) => !v)}
-              className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+              onClick={() => { setShowLabels((v) => !v); }}
+              className={`
+                relative inline-flex h-5 w-9 items-center rounded-full
+                transition-colors
+                ${
                 showLabels ? "bg-gray-900" : "bg-gray-300"
-              }`}
+              }
+              `}
             >
               <span
-                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform ${
+                className={`
+                  inline-block size-3.5 rounded-full bg-white shadow-sm
+                  transition-transform
+                  ${
                   showLabels ? "translate-x-4" : "translate-x-1"
-                }`}
+                }
+                `}
               />
             </button>
           </label>
 
           {/* Timer */}
           {phase === "guessing" && (
-            <span className="tabular-nums text-xs font-medium text-gray-400 w-8 text-right">
+            <span className="
+              w-8 text-right text-xs font-medium text-gray-400 tabular-nums
+            ">
               {elapsedSeconds}s
             </span>
           )}
@@ -120,21 +146,36 @@ export default function CityPlacementGame({ onBack }: Props) {
 
       {/* Prompt bar — only during guessing */}
       {city && phase === "guessing" && (
-        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-1.5 bg-indigo-600 text-white shrink-0">
-          <p className="text-sm font-medium truncate">
+        <div className="
+          flex shrink-0 items-center justify-between gap-2 bg-indigo-600 px-3
+          py-1.5 text-white
+          sm:px-4
+        ">
+          <p className="truncate text-sm font-medium">
             Where is <span className="font-bold">{city.name}</span>?
           </p>
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               onClick={handleGiveUp}
-              className="text-xs font-medium text-indigo-200 hover:text-white px-2.5 py-2 rounded-lg hover:bg-indigo-700 transition-colors min-h-9 sm:min-h-11"
+              className="
+                min-h-9 rounded-lg px-2.5 py-2 text-xs font-medium
+                text-indigo-200 transition-colors
+                hover:bg-indigo-700 hover:text-white
+                sm:min-h-11
+              "
             >
               Give up
             </button>
             <button
               onClick={handleConfirm}
               disabled={!guessPin}
-              className="text-sm font-semibold bg-white text-indigo-700 px-3 py-2 rounded-lg disabled:opacity-40 hover:bg-indigo-50 transition-colors min-h-9 sm:min-h-11"
+              className="
+                min-h-9 rounded-lg bg-white px-3 py-2 text-sm font-semibold
+                text-indigo-700 transition-colors
+                hover:bg-indigo-50
+                disabled:opacity-40
+                sm:min-h-11
+              "
             >
               Confirm
             </button>
@@ -143,7 +184,7 @@ export default function CityPlacementGame({ onBack }: Props) {
       )}
 
       {/* Map fills remaining space */}
-      <div className="relative flex-1 min-h-0">
+      <div className="relative min-h-0 flex-1">
         <Map
           ref={mapRef}
           guessPin={guessPin}

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react"
+import { useEffect, useRef, useCallback, useReducer } from "react"
 import type { City } from "../../lib/cities"
 import { haversineDistance } from "../../lib/geo"
 import { getAllScores, incrementWrongCount } from "../../lib/storage"
@@ -27,6 +27,45 @@ export interface GuessResult {
   gaveUp?: boolean
 }
 
+interface State {
+  city: City | null
+  phase: GamePhase
+  guessPin: { lat: number; lng: number } | null
+  result: GuessResult | null
+  elapsedSeconds: number
+}
+
+type Action =
+  | { type: "START_ROUND"; city: City }
+  | { type: "PLACE_PIN"; lat: number; lng: number }
+  | { type: "CONFIRM"; distanceKm: number; elapsed: number; correct: boolean }
+  | { type: "GIVE_UP"; elapsed: number }
+  | { type: "TICK"; seconds: number }
+
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case "START_ROUND":
+      return { city: action.city, phase: "guessing", guessPin: null, result: null, elapsedSeconds: 0 }
+    case "PLACE_PIN":
+      if (state.phase !== "guessing") return state
+      return { ...state, guessPin: { lat: action.lat, lng: action.lng } }
+    case "CONFIRM":
+      return { ...state, result: { distanceKm: action.distanceKm, elapsedSeconds: action.elapsed, correct: action.correct }, phase: "result" }
+    case "GIVE_UP":
+      return { ...state, guessPin: null, result: { distanceKm: Infinity, elapsedSeconds: action.elapsed, correct: false, gaveUp: true }, phase: "result" }
+    case "TICK":
+      return { ...state, elapsedSeconds: action.seconds }
+  }
+}
+
+const initialState: State = {
+  city: null,
+  phase: "guessing",
+  guessPin: null,
+  result: null,
+  elapsedSeconds: 0,
+}
+
 export interface GameState {
   city: City | null
   phase: GamePhase
@@ -40,74 +79,62 @@ export interface GameState {
 }
 
 export function useGameState(cities: City[]): GameState {
-  const [city, setCity] = useState<City | null>(null)
-  const [phase, setPhase] = useState<GamePhase>("guessing")
-  const [guessPin, setGuessPin] = useState<{ lat: number; lng: number } | null>(null)
-  const [result, setResult] = useState<GuessResult | null>(null)
-  const [elapsedSeconds, setElapsedSeconds] = useState(0)
-  const startTimeRef = useRef<number>(Date.now())
+  const [state, dispatch] = useReducer(reducer, initialState)
+  const startTimeRef = useRef(0)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const startRound = useCallback(
     (excludeId?: string) => {
       if (cities.length === 0) return
       const next = pickWeightedRandom(cities, excludeId)
-      setCity(next)
-      setPhase("guessing")
-      setGuessPin(null)
-      setResult(null)
-      setElapsedSeconds(0)
       startTimeRef.current = Date.now()
+      dispatch({ type: "START_ROUND", city: next })
     },
     [cities]
   )
 
   // Start first round once cities are loaded
   useEffect(() => {
-    if (cities.length > 0 && city === null) startRound()
-  }, [cities, city, startRound])
+    if (cities.length > 0 && state.city === null) startRound()
+  }, [cities, state.city, startRound])
 
   // Timer
   useEffect(() => {
-    if (phase !== "guessing") {
+    if (state.phase !== "guessing") {
       if (timerRef.current) clearInterval(timerRef.current)
       return
     }
     timerRef.current = setInterval(() => {
-      setElapsedSeconds(Math.floor((Date.now() - startTimeRef.current) / 1000))
+      dispatch({ type: "TICK", seconds: Math.floor((Date.now() - startTimeRef.current) / 1000) })
     }, 1000)
     return () => {
       if (timerRef.current) clearInterval(timerRef.current)
     }
-  }, [phase])
+  }, [state.phase])
 
   const placePin = useCallback((lat: number, lng: number) => {
-    if (phase !== "guessing") return
-    setGuessPin({ lat, lng })
-  }, [phase])
+    dispatch({ type: "PLACE_PIN", lat, lng })
+  }, [])
 
   const confirm = useCallback(() => {
-    if (!guessPin || !city || phase !== "guessing") return
-    const distanceKm = haversineDistance(guessPin.lat, guessPin.lng, city.lat, city.lng)
+    if (!state.guessPin || !state.city || state.phase !== "guessing") return
+    const distanceKm = haversineDistance(state.guessPin.lat, state.guessPin.lng, state.city.lat, state.city.lng)
     const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000)
     const correct = distanceKm <= CORRECT_THRESHOLD_KM
-    if (!correct) incrementWrongCount(city.id)
-    setResult({ distanceKm, elapsedSeconds: elapsed, correct })
-    setPhase("result")
-  }, [guessPin, city, phase])
+    if (!correct) incrementWrongCount(state.city.id)
+    dispatch({ type: "CONFIRM", distanceKm, elapsed, correct })
+  }, [state.guessPin, state.city, state.phase])
 
   const giveUp = useCallback(() => {
-    if (!city || phase !== "guessing") return
+    if (!state.city || state.phase !== "guessing") return
     const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000)
-    incrementWrongCount(city.id)
-    setGuessPin(null)
-    setResult({ distanceKm: Infinity, elapsedSeconds: elapsed, correct: false, gaveUp: true })
-    setPhase("result")
-  }, [city, phase])
+    incrementWrongCount(state.city.id)
+    dispatch({ type: "GIVE_UP", elapsed })
+  }, [state.city, state.phase])
 
   const next = useCallback(() => {
-    startRound(city?.id)
-  }, [startRound, city])
+    startRound(state.city?.id)
+  }, [startRound, state.city])
 
-  return { city, phase, guessPin, result, elapsedSeconds, placePin, confirm, giveUp, next }
+  return { ...state, placePin, confirm, giveUp, next }
 }

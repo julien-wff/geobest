@@ -83,7 +83,7 @@ const Map = forwardRef<MapHandle, Props>(function Map(
       initialViewState={{ bounds: FRANCE_BOUNDS, fitBoundsOptions: { padding: 40 } }}
       style={{ width: "100%", height: "100%" }}
       mapStyle="mapbox://styles/mapbox/streets-v12"
-      mapboxAccessToken={import.meta.env.VITE_MAPBOX_TOKEN}
+      mapboxAccessToken={import.meta.env.VITE_MAPBOX_TOKEN as string}
       projection="mercator"
       onClick={handleClick}
       cursor={disabled ? "default" : "crosshair"}
@@ -114,8 +114,10 @@ const Map = forwardRef<MapHandle, Props>(function Map(
       {guessPin && (
         <Marker latitude={guessPin.lat} longitude={guessPin.lng} anchor="bottom">
           <div className="flex flex-col items-center">
-            <div className="w-4 h-4 rounded-full bg-blue-500 border-2 border-white shadow-lg" />
-            <div className="w-0.5 h-3 bg-blue-500" />
+            <div className="
+              size-4 rounded-full border-2 border-white bg-blue-500 shadow-lg
+            " />
+            <div className="h-3 w-0.5 bg-blue-500" />
           </div>
         </Marker>
       )}
@@ -124,8 +126,10 @@ const Map = forwardRef<MapHandle, Props>(function Map(
       {truePin && (
         <Marker latitude={truePin.lat} longitude={truePin.lng} anchor="bottom">
           <div className="flex flex-col items-center">
-            <div className="w-4 h-4 rounded-full bg-green-500 border-2 border-white shadow-lg" />
-            <div className="w-0.5 h-3 bg-green-500" />
+            <div className="
+              size-4 rounded-full border-2 border-white bg-green-500 shadow-lg
+            " />
+            <div className="h-3 w-0.5 bg-green-500" />
           </div>
         </Marker>
       )}
