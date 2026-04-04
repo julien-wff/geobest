@@ -1,5 +1,5 @@
 import type { City } from "../../lib/cities"
-import { formatPopulation } from "../../lib/cities"
+import { formatPopulation, formatOrdinal } from "../../lib/cities"
 import type { GuessResult } from "./useGameState"
 
 interface Props {
@@ -87,6 +87,11 @@ export default function ResultOverlay({ city, result, onNext }: Props) {
             <p className="mt-0.5 text-xs text-gray-500">Population</p>
           </div>
         </div>
+
+        {/* National rank */}
+        <p className="text-center text-xs text-gray-500">
+          {formatOrdinal(city.nationalRank)} most populated city in France
+        </p>
 
         {/* Next button */}
         <button

@@ -3,7 +3,9 @@
     "allow": [
       "Bash(openspec --version)",
       "Bash(openspec new:*)",
-      "Bash(openspec instructions:*)"
+      "Bash(openspec instructions:*)",
+      "Bash([ -d openspec ])",
+      "Bash(openspec status:*)"
     ]
   }
 }

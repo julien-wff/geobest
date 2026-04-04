@@ -1,3 +1,5 @@
+import { resetAllScores } from "../lib/storage"
+
 interface GameMode {
   id: string
   name: string
@@ -13,10 +15,16 @@ const GAME_MODES: GameMode[] = [
 ]
 
 interface Props {
-  onSelect: (gameId: string) => void
+  onSelect: (gameId: string, reviewMode?: boolean) => void
 }
 
 export default function GameLauncher({ onSelect }: Props) {
+  function handleResetProgress() {
+    if (window.confirm("Reset all progress? This will wipe your stored scores.")) {
+      resetAllScores()
+    }
+  }
+
   return (
     <div className="
       flex min-h-screen flex-col items-center justify-center bg-gray-50 p-6
@@ -68,6 +76,35 @@ export default function GameLauncher({ onSelect }: Props) {
             </div>
           </button>
         ))}
+
+        {/* Review mode button */}
+        <button
+          onClick={() => { onSelect("city-placement", true); }}
+          className="
+            min-h-11 w-full cursor-pointer rounded-2xl border border-amber-200
+            bg-amber-50 px-5 py-3 text-left shadow-sm transition-all
+            hover:border-amber-400 hover:shadow-md
+          "
+        >
+          <div className="flex items-center gap-3">
+            <span className="text-xl">📚</span>
+            <div>
+              <p className="font-semibold text-amber-900">Review missed cities</p>
+              <p className="mt-0.5 text-sm text-amber-700">Practice only cities you've previously missed</p>
+            </div>
+          </div>
+        </button>
+
+        {/* Reset progress */}
+        <button
+          onClick={handleResetProgress}
+          className="
+            mt-2 text-xs text-gray-400 underline transition-colors
+            hover:text-red-500
+          "
+        >
+          Reset all progress
+        </button>
       </div>
     </div>
   )

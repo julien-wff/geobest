@@ -1,4 +1,4 @@
-import { useRef, useCallback, forwardRef, useImperativeHandle } from "react"
+import { useRef, useCallback, useImperativeHandle, type Ref } from "react"
 import ReactMapGL, { Marker, Source, Layer, type MapRef } from "react-map-gl/mapbox"
 import type { MapMouseEvent } from "mapbox-gl"
 import "mapbox-gl/dist/mapbox-gl.css"
@@ -8,6 +8,9 @@ const FRANCE_BOUNDS: [[number, number], [number, number]] = [
   [-5.5, 41.0],
   [10.0, 51.5],
 ]
+
+const MIN_LAT_SPAN = 0.9
+const MIN_LNG_SPAN = 1.3
 
 export interface MapHandle {
   resetZoom: () => void
@@ -25,17 +28,14 @@ interface TruePin {
 }
 
 interface Props {
+  ref?: Ref<MapHandle>
   guessPin: GuessPin | null
   truePin: TruePin | null
-  showLabels: boolean
   onPlacePin: (lat: number, lng: number) => void
   disabled?: boolean
 }
 
-const Map = forwardRef<MapHandle, Props>(function Map(
-  { guessPin, truePin, showLabels, onPlacePin, disabled },
-  ref
-) {
+function Map({ ref, guessPin, truePin, onPlacePin, disabled }: Props) {
   const mapRef = useRef<MapRef>(null)
 
   useImperativeHandle(ref, () => ({
@@ -43,13 +43,18 @@ const Map = forwardRef<MapHandle, Props>(function Map(
       mapRef.current?.fitBounds(FRANCE_BOUNDS, { padding: 40, duration: 800 })
     },
     fitToPins(guessLat, guessLng, trueLat, trueLng) {
-      const minLng = Math.min(guessLng, trueLng)
-      const maxLng = Math.max(guessLng, trueLng)
-      const minLat = Math.min(guessLat, trueLat)
-      const maxLat = Math.max(guessLat, trueLat)
+      const midLat = (guessLat + trueLat) / 2
+      const midLng = (guessLng + trueLng) / 2
+      const naturalLatSpan = Math.abs(guessLat - trueLat)
+      const naturalLngSpan = Math.abs(guessLng - trueLng)
+      const latSpan = Math.max(naturalLatSpan, MIN_LAT_SPAN)
+      const lngSpan = Math.max(naturalLngSpan, MIN_LNG_SPAN)
       mapRef.current?.fitBounds(
-        [[minLng, minLat], [maxLng, maxLat]],
-        { padding: 100, duration: 800, maxZoom: 10 }
+        [
+          [midLng - lngSpan / 2, midLat - latSpan / 2],
+          [midLng + lngSpan / 2, midLat + latSpan / 2],
+        ],
+        { padding: 100, duration: 800 }
       )
     },
   }))
@@ -88,17 +93,6 @@ const Map = forwardRef<MapHandle, Props>(function Map(
       onClick={handleClick}
       cursor={disabled ? "default" : "crosshair"}
     >
-      {/* Hide city labels layer when toggle is off */}
-      {!showLabels && (
-        <Layer
-          id="hide-place-labels"
-          type="symbol"
-          source="composite"
-          source-layer="place_label"
-          layout={{ visibility: "none" }}
-        />
-      )}
-
       {/* Connecting line */}
       {lineGeoJSON && (
         <Source id="guess-line" type="geojson" data={lineGeoJSON}>
@@ -135,6 +129,6 @@ const Map = forwardRef<MapHandle, Props>(function Map(
       )}
     </ReactMapGL>
   )
-})
+}
 
 export default Map
