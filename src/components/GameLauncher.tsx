@@ -22,7 +22,7 @@ export default function GameLauncher({ onSelect }: Props) {
       flex min-h-screen flex-col items-center justify-center bg-gray-50 p-6
     ">
       <div className="mb-8 text-center">
-        <h1 className="text-3xl font-bold text-gray-900">GeoTrainer</h1>
+        <h1 className="text-3xl font-bold text-gray-900">GeoBest</h1>
         <p className="mt-2 text-gray-500">Choose a game mode</p>
       </div>
       <div className="flex w-full max-w-sm flex-col gap-3">

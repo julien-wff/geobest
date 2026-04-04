@@ -1,4 +1,4 @@
-# GeoTrainer
+# GeoBest
 
 A geography training tool for practicing French city placement — designed to make you dangerous at GeoGuessr.
 
